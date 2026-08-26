@@ -1169,36 +1169,36 @@ export const collectionWatches = [
   },
   {
     brand: "Rolex",
-    model: "Oyster Junior Sport",
-    reference: "Vintage Oyster · c. early 1940s",
+    model: "Skyrocket",
+    reference: "Canadian market · c. early 1940s",
     description:
-      "An early-1940s Oyster from the era when Rolex was building its waterproof reputation one small, honest watch at a time. The cream dial has aged into warm patina, with black and red Arabic numerals, a railroad minute track, and a small seconds at six — the layered, military-adjacent look collectors chase in period Oysters. A gold-toned Oyster case, blued hands, and a broken-in leather strap round out a piece that wears its eighty-plus years with real character.",
+      "A wartime Rolex from the small family of Canadian-market pieces — Skyrocket, Victory, Oyster Raleigh — that Rolex sold to servicemen heading overseas in the early 1940s. It wears the family's unmistakable military dial: a cream face aged to warm patina, luminous 1–12 hours ringed by a red 24-hour track, a railroad seconds scale, and a central sweep seconds hand. Gold-plated front, stainless snap back period-engraved with a prior owner's initials, and blued pencil hands — a genuine piece of 1940s wearable history.",
     heroPhoto: 0,
     photos: [
       {
         src: "/collection/rolex-oyster-junior-sport-1940s-1.jpg",
-        alt: "Vintage Rolex Oyster Junior Sport cream dial with black and red Arabic numerals, front view",
+        alt: "Rolex Skyrocket cream dial with black and red Arabic numerals, front view",
         width: 1125,
         height: 1500,
         className: "aspect-[3/4]",
       },
       {
         src: "/collection/rolex-oyster-junior-sport-1940s-2.jpg",
-        alt: "Vintage Rolex Oyster Junior Sport worn on the wrist, showing the aged cream dial and gold case",
+        alt: "Rolex Skyrocket worn on the wrist, showing the aged cream dial and gold case",
         width: 1125,
         height: 1500,
         className: "aspect-[3/4]",
       },
       {
         src: "/collection/rolex-oyster-junior-sport-1940s-3.jpg",
-        alt: "Vintage Rolex Oyster Junior Sport held in hand on its brown leather strap",
+        alt: "Rolex Skyrocket held in hand on its brown leather strap",
         width: 1125,
         height: 1500,
         className: "aspect-[3/4]",
       },
       {
         src: "/collection/rolex-oyster-junior-sport-1940s-4.jpg",
-        alt: "Vintage Rolex Oyster Junior Sport engraved steel caseback",
+        alt: "Rolex Skyrocket engraved steel caseback",
         width: 1040,
         height: 1500,
         className: "aspect-[7/10]",
