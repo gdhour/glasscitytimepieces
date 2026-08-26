@@ -1064,6 +1064,148 @@ export const legacyInventoryWatches = [
 
 export const collectionWatches = [
   {
+    brand: "Rolex",
+    model: "Submariner Date “Bluesy”",
+    reference: "116613LB",
+    description:
+      "The two-tone “Bluesy” is the Submariner at its most unapologetic — Oystersteel and 18k yellow gold, a sunburst blue dial, and a matching blue Cerachrom bezel that catches light like enamel. The 40mm case carries the date under the Cyclops, and the gold center links warm the whole wrist up. Dive-watch bones, dress-watch shine — it wears exactly as loud as you want it to.",
+    heroPhoto: 0,
+    photos: [
+      {
+        src: "/collection/rolex-submariner-date-bluesy-116613lb-1.jpg",
+        alt: "Rolex Submariner Date Bluesy 116613LB blue dial and blue bezel, front view on a stand",
+        width: 1133,
+        height: 1500,
+        className: "aspect-[3/4]",
+      },
+      {
+        src: "/collection/rolex-submariner-date-bluesy-116613lb-2.jpg",
+        alt: "Rolex Submariner Date Bluesy three-quarter view showing the two-tone bracelet and gold bezel",
+        width: 1131,
+        height: 1500,
+        className: "aspect-[3/4]",
+      },
+      {
+        src: "/collection/rolex-submariner-date-bluesy-116613lb-3.jpg",
+        alt: "Rolex Submariner Date Bluesy worn on the wrist against a bed of black-eyed Susans",
+        width: 1125,
+        height: 1500,
+        className: "aspect-[3/4]",
+      },
+      {
+        src: "/collection/rolex-submariner-date-bluesy-116613lb-4.jpg",
+        alt: "Rolex Submariner Date Bluesy folding Oysterlock clasp and two-tone bracelet",
+        width: 1145,
+        height: 1500,
+        className: "aspect-[3/4]",
+      },
+      {
+        src: "/collection/rolex-submariner-date-bluesy-116613lb-5.jpg",
+        alt: "Rolex Submariner Date Bluesy case profile showing the crown and Rolex-crowned bezel",
+        width: 1144,
+        height: 1500,
+        className: "aspect-[3/4]",
+      },
+      {
+        src: "/collection/rolex-submariner-date-bluesy-116613lb-6.jpg",
+        alt: "Rolex Submariner Date Bluesy steel Oyster caseback",
+        width: 1127,
+        height: 1500,
+        className: "aspect-[3/4]",
+      },
+    ],
+  },
+  {
+    brand: "Audemars Piguet",
+    model: "Millenary 4101",
+    reference: "15350ST.OO.D002CR.01",
+    description:
+      "AP's most quietly radical everyday piece: an oval case, a dial pushed hard off-center, and the balance wheel brought around to the front so you can watch the escapement breathe at three o'clock. The black openworked dial carries rose gold Roman numerals and a subsidiary seconds, and the in-house self-winding Calibre 4101 shows off its rose gold rotor through the sapphire back. In steel on black alligator, it's architecture you can wear.",
+    heroPhoto: 0,
+    photos: [
+      {
+        src: "/collection/audemars-piguet-millenary-4101-15350st-1.jpg",
+        alt: "Audemars Piguet Millenary 4101 black dial with rose gold Roman numerals, front view in the presentation box",
+        width: 1286,
+        height: 1286,
+        className: "aspect-square",
+      },
+      {
+        src: "/collection/audemars-piguet-millenary-4101-15350st-2.jpg",
+        alt: "Audemars Piguet Millenary 4101 oval steel case at an angle with the exposed balance wheel on the dial",
+        width: 1286,
+        height: 1286,
+        className: "aspect-square",
+      },
+      {
+        src: "/collection/audemars-piguet-millenary-4101-15350st-3.jpg",
+        alt: "Audemars Piguet Millenary 4101 dial close-up: off-center hours, subsidiary seconds, and rose gold Roman numerals",
+        width: 1286,
+        height: 1286,
+        className: "aspect-square",
+      },
+      {
+        src: "/collection/audemars-piguet-millenary-4101-15350st-4.jpg",
+        alt: "Audemars Piguet Millenary 4101 exhibition caseback showing the automatic movement and rose gold rotor",
+        width: 1286,
+        height: 1286,
+        className: "aspect-square",
+      },
+      {
+        src: "/collection/audemars-piguet-millenary-4101-15350st-5.jpg",
+        alt: "Audemars Piguet Millenary 4101 case profile and crown on the black alligator strap",
+        width: 1286,
+        height: 1286,
+        className: "aspect-square",
+      },
+      {
+        src: "/collection/audemars-piguet-millenary-4101-15350st-6.jpg",
+        alt: "Audemars Piguet Millenary 4101 stainless steel folding clasp on the alligator strap",
+        width: 1286,
+        height: 1286,
+        className: "aspect-square",
+      },
+    ],
+  },
+  {
+    brand: "Rolex",
+    model: "Oyster Junior Sport",
+    reference: "Vintage Oyster · c. early 1940s",
+    description:
+      "An early-1940s Oyster from the era when Rolex was building its waterproof reputation one small, honest watch at a time. The cream dial has aged into warm patina, with black and red Arabic numerals, a railroad minute track, and a small seconds at six — the layered, military-adjacent look collectors chase in period Oysters. A gold-toned Oyster case, blued hands, and a broken-in leather strap round out a piece that wears its eighty-plus years with real character.",
+    heroPhoto: 0,
+    photos: [
+      {
+        src: "/collection/rolex-oyster-junior-sport-1940s-1.jpg",
+        alt: "Vintage Rolex Oyster Junior Sport cream dial with black and red Arabic numerals, front view",
+        width: 1125,
+        height: 1500,
+        className: "aspect-[3/4]",
+      },
+      {
+        src: "/collection/rolex-oyster-junior-sport-1940s-2.jpg",
+        alt: "Vintage Rolex Oyster Junior Sport worn on the wrist, showing the aged cream dial and gold case",
+        width: 1125,
+        height: 1500,
+        className: "aspect-[3/4]",
+      },
+      {
+        src: "/collection/rolex-oyster-junior-sport-1940s-3.jpg",
+        alt: "Vintage Rolex Oyster Junior Sport held in hand on its brown leather strap",
+        width: 1125,
+        height: 1500,
+        className: "aspect-[3/4]",
+      },
+      {
+        src: "/collection/rolex-oyster-junior-sport-1940s-4.jpg",
+        alt: "Vintage Rolex Oyster Junior Sport engraved steel caseback",
+        width: 1040,
+        height: 1500,
+        className: "aspect-[7/10]",
+      },
+    ],
+  },
+  {
     brand: "Hublot",
     model: "Classic Fusion Aerofusion Moonphase",
     reference: "517.CX.0170.LR",
