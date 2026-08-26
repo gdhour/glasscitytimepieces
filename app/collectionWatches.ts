@@ -1176,28 +1176,28 @@ export const collectionWatches = [
     heroPhoto: 0,
     photos: [
       {
-        src: "/collection/rolex-oyster-junior-sport-1940s-1.jpg",
+        src: "/collection/rolex-skyrocket-1940s-1.jpg",
         alt: "Rolex Skyrocket cream dial with black and red Arabic numerals, front view",
         width: 1125,
         height: 1500,
         className: "aspect-[3/4]",
       },
       {
-        src: "/collection/rolex-oyster-junior-sport-1940s-2.jpg",
+        src: "/collection/rolex-skyrocket-1940s-2.jpg",
         alt: "Rolex Skyrocket worn on the wrist, showing the aged cream dial and gold case",
         width: 1125,
         height: 1500,
         className: "aspect-[3/4]",
       },
       {
-        src: "/collection/rolex-oyster-junior-sport-1940s-3.jpg",
+        src: "/collection/rolex-skyrocket-1940s-3.jpg",
         alt: "Rolex Skyrocket held in hand on its brown leather strap",
         width: 1125,
         height: 1500,
         className: "aspect-[3/4]",
       },
       {
-        src: "/collection/rolex-oyster-junior-sport-1940s-4.jpg",
+        src: "/collection/rolex-skyrocket-1940s-4.jpg",
         alt: "Rolex Skyrocket engraved steel caseback",
         width: 1040,
         height: 1500,
