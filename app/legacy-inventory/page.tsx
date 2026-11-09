@@ -37,6 +37,9 @@ export default function LegacyInventoryPage() {
                 sizes="(min-width: 1024px) 54vw, 100vw"
               />
               <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+                <span className="mb-4 inline-flex w-fit items-center rounded-sm border border-[var(--bronze)] bg-[var(--bronze)]/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--bronze-soft)]">
+                  Sold
+                </span>
                 <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[var(--bronze)]">
                   {watch.brand}
                 </p>
@@ -55,7 +58,7 @@ export default function LegacyInventoryPage() {
                       Status
                     </dt>
                     <dd className="mt-2 text-sm font-medium text-[var(--steel-bright)]">
-                      Legacy piece
+                      Sold
                     </dd>
                   </div>
                   <div>

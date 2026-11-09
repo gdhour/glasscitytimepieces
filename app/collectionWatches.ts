@@ -800,7 +800,7 @@ export const legacyInventoryWatches = [
   {
     brand: "Grand Seiko",
     model: "Heritage Collection",
-    reference: "SBGH351G · Rikka · Sold",
+    reference: "SBGH351G · Rikka",
     category: "Hi-Beat",
     description:
       "Rikka — standing flowers — marks the start of summer in the traditional Japanese calendar of twenty-four seasons. Grand Seiko built a dial around that moment: a deep, textured green that shifts character as light moves across it. The 40mm Ever-Brilliant Steel case is finished by hand through Zaratsu polishing, and inside, the Hi-Beat Calibre 9S85 runs at 36,000 vibrations per hour. Placed with its owner as a full set, card dated May 2026.",
@@ -859,7 +859,7 @@ export const legacyInventoryWatches = [
   {
     brand: "Rado",
     model: "Captain Cook High-Tech Ceramic Skeleton",
-    reference: "R32192152 · Sold",
+    reference: "R32192152",
     category: "Skeleton",
     description:
       "The Captain Cook High-Tech Ceramic Skeleton pairs matte black ceramic with warm rose gold-tone accents, and opens the dial and exhibition caseback so the automatic movement reads from both sides — equal parts motorsport instrumentation and contemporary architecture. Placed as a full set, box and papers, card dated April 2026.",
@@ -918,7 +918,7 @@ export const legacyInventoryWatches = [
   {
     brand: "Citizen",
     model: "Attesa Shades of Red",
-    reference: "CC4077-71Z · Sold",
+    reference: "CC4077-71Z",
     category: "Eco-Drive",
     description:
       "A limited edition of 1,800 built around a red sunburst dial that shifts from deep crimson to bright scarlet as light moves across it. Underneath sits Citizen's flagship technology — light-powered Eco-Drive that never needs a battery, GPS satellite timekeeping that syncs anywhere on earth, and a Super Titanium case and bracelet lighter and harder than steel. Delivered as a full set, box and card dated June 2026.",
