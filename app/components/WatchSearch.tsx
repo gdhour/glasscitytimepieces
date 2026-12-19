@@ -133,6 +133,18 @@ export default function WatchSearch() {
       </form>
 
       {!started && (
+        <p className="mt-5 text-center text-sm text-[var(--steel)]">
+          Have a photo of a watch you like?{" "}
+          <a
+            href="https://revantex.com/s/glass-city-timepieces"
+            className="font-medium text-[var(--bronze)] underline-offset-4 hover:underline"
+          >
+            Search by photo →
+          </a>
+        </p>
+      )}
+
+      {!started && (
         <div className="mt-5 flex flex-wrap justify-center gap-2.5">
           {SUGGESTIONS.map((s) => (
             <button
