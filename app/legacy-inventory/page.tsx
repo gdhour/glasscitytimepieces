@@ -21,19 +21,25 @@ export default function LegacyInventoryPage() {
 
       <section className="bg-[var(--background)] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl space-y-8 px-5 sm:px-8">
-          {legacyInventoryWatches.map((watch) => (
+          {legacyInventoryWatches.map((watch) => {
+            const gallery = "photos" in watch ? watch.photos : [watch.image];
+            const supporting = gallery.slice(1);
+            return (
+            <div key={`${watch.brand}-${watch.model}`} className="space-y-4">
             <article
-              key={`${watch.brand}-${watch.model}`}
               className="surface-card grid overflow-hidden rounded-sm lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)]"
             >
               <ClickablePhoto
                 photo={watch.image}
-                photos={[watch.image]}
+                photos={gallery}
                 index={0}
                 imageClassName={`${watch.image.className} h-full w-full object-cover`}
                 sizes="(min-width: 1024px) 54vw, 100vw"
               />
               <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+                <span className="mb-4 inline-flex w-fit items-center rounded-sm border border-[var(--bronze)] bg-[var(--bronze)]/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--bronze-soft)]">
+                  Sold
+                </span>
                 <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[var(--bronze)]">
                   {watch.brand}
                 </p>
@@ -52,7 +58,7 @@ export default function LegacyInventoryPage() {
                       Status
                     </dt>
                     <dd className="mt-2 text-sm font-medium text-[var(--steel-bright)]">
-                      Legacy piece
+                      Sold
                     </dd>
                   </div>
                   <div>
@@ -66,7 +72,24 @@ export default function LegacyInventoryPage() {
                 </dl>
               </div>
             </article>
-          ))}
+            {supporting.length > 0 && (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {supporting.map((photo, i) => (
+                  <ClickablePhoto
+                    key={photo.src}
+                    photo={photo}
+                    photos={gallery}
+                    index={i + 1}
+                    className="surface-card block overflow-hidden rounded-sm"
+                    imageClassName="aspect-[4/5] h-full w-full object-cover"
+                    sizes="(min-width: 640px) 22vw, 45vw"
+                  />
+                ))}
+              </div>
+            )}
+            </div>
+            );
+          })}
         </div>
       </section>
     </main>
