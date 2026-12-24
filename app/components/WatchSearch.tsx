@@ -3,8 +3,17 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { useVoiceInput } from "@/lib/useVoiceInput";
+import {
+  PHOTO_DEFAULT_QUESTION,
+  PHOTO_MARKER,
+  REVANTEX_CONCIERGE_URL,
+  REVANTEX_TENANT_ID,
+  toUploadPhoto,
+  type AttachedPhoto,
+} from "@/lib/photoSearch";
 
-type Message = { role: "user" | "assistant"; content: string };
+// `photo` is the thumbnail of a photo the shopper attached to that message.
+type Message = { role: "user" | "assistant"; content: string; photo?: string };
 type Product = { name: string; price: string; image: string; url: string };
 
 const SUGGESTIONS = [
@@ -18,8 +27,12 @@ const SUGGESTIONS = [
 // and links (/watch/SLUG), so we allow same-origin relative paths and
 // http(s) URLs but strip script-executing schemes (javascript:, data:,
 // vbscript:, …) that would otherwise render as a clickable XSS vector.
+//
+// Photo answers come from Revantex, which holds GCT's links as full
+// https://www.glasscitytimepieces.com/… addresses. Make those relative, so a
+// card opens inside the site it is shown on (previews included).
 function safeUrl(u: string): string {
-  const v = u.trim();
+  const v = u.trim().replace(/^https?:\/\/(?:www\.)?glasscitytimepieces\.com(?=\/)/i, "");
   if (v.startsWith("/") && !v.startsWith("//")) return v;
   return /^https?:\/\//i.test(v) ? v : "";
 }
@@ -38,6 +51,8 @@ function parseProducts(content: string): { text: string; products: Product[] } {
     return "";
   });
   text = text.replace(/\[\[product:[^\]]*$/, "").trim();
+  // Replies are shown as plain text; drop markdown bold rather than print it.
+  text = text.replace(/\*\*([^*\n]+)\*\*/g, "$1");
   return { text, products };
 }
 
@@ -45,21 +60,68 @@ export default function WatchSearch() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  // A photo chosen for the next search, not yet sent.
+  const [photo, setPhoto] = useState<AttachedPhoto | null>(null);
+  const [photoError, setPhotoError] = useState("");
+  const fileRef = useRef<HTMLInputElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+  // Groups this visit's photo conversation into one transcript on Revantex.
+  const conversationIdRef = useRef<string | null>(null);
 
-  async function runSearch(query: string) {
+  async function choosePhoto(file: File | undefined) {
+    if (!file) return;
+    setPhotoError("");
+    try {
+      setPhoto(await toUploadPhoto(file));
+    } catch {
+      setPhoto(null);
+      setPhotoError("That photo couldn't be read. Try a JPEG or PNG, or a screenshot of it.");
+    }
+  }
+
+  // Typed searches are answered by this site's /api/chat. A photo goes to
+  // Revantex, and so does the rest of that conversation: follow-ups like
+  // "anything smaller?" belong with whoever answered the photo.
+  function ask(next: Message[], attached: AttachedPhoto | null): Promise<Response> {
+    const history = next.map(({ role, content }) => ({ role, content }));
+    const headers = { "Content-Type": "application/json" };
+    if (!next.some((m) => m.photo)) {
+      return fetch("/api/chat", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ messages: history, search: true }),
+      });
+    }
+    conversationIdRef.current ??= crypto.randomUUID();
+    return fetch(REVANTEX_CONCIERGE_URL, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        tenantId: REVANTEX_TENANT_ID,
+        search: true,
+        conversationId: conversationIdRef.current,
+        messages: history,
+        ...(attached ? { image: { data: attached.data, mediaType: "image/jpeg" } } : {}),
+      }),
+    });
+  }
+
+  async function runSearch(query: string, attached: AttachedPhoto | null = photo) {
     const text = query.trim();
-    if (!text || loading) return;
+    if ((!text && !attached) || loading) return;
     setInput("");
-    const next: Message[] = [...messages, { role: "user", content: text }];
+    setPhoto(null);
+    setPhotoError("");
+    const next: Message[] = [
+      ...messages,
+      attached
+        ? { role: "user", content: `${PHOTO_MARKER} ${text || PHOTO_DEFAULT_QUESTION}`, photo: attached.url }
+        : { role: "user", content: text },
+    ];
     setMessages(next);
     setLoading(true);
     try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next, search: true }),
-      });
+      const res = await ask(next, attached);
       if (!res.ok || !res.body) throw new Error("unavailable");
       setLoading(false);
       setMessages((cur) => [...cur, { role: "assistant", content: "" }]);
@@ -125,9 +187,33 @@ export default function WatchSearch() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={voiceState === "listening" ? "Listening…" : "Search the collection…"}
-            className="flex-1 bg-transparent px-3 py-2 text-base text-[var(--foreground)] placeholder-[var(--muted)] focus:outline-none"
+            className="min-w-0 flex-1 text-ellipsis bg-transparent px-3 py-2 text-base text-[var(--foreground)] placeholder-[var(--muted)] focus:outline-none"
             autoFocus
           />
+          <input
+            ref={fileRef}
+            type="file"
+            accept="image/*"
+            hidden
+            onChange={(e) => {
+              choosePhoto(e.target.files?.[0]);
+              e.target.value = ""; // choosing the same file again still fires
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => fileRef.current?.click()}
+            aria-label="Upload a photo of what you're looking for"
+            title="Upload a photo of what you're looking for"
+            className={`rounded p-2 transition-colors hover:text-[var(--foreground)] ${
+              photo ? "text-[var(--bronze)]" : "text-[var(--muted)]"
+            }`}
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M1.5 5.5A1.5 1.5 0 0 1 3 4h1.6l1-1.5h4.8l1 1.5H13a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 13 13H3a1.5 1.5 0 0 1-1.5-1.5z" />
+              <circle cx="8" cy="8.5" r="2.5" />
+            </svg>
+          </button>
           {voiceState !== "unsupported" && (
             <button
               type="button"
@@ -156,23 +242,48 @@ export default function WatchSearch() {
           )}
           <button
             type="submit"
-            disabled={loading || !input.trim()}
-            className="btn-bronze rounded-sm px-6 py-2.5 text-sm font-medium disabled:opacity-40"
+            disabled={loading || (!input.trim() && !photo)}
+            className="btn-bronze rounded-sm px-4 py-2.5 text-sm font-medium disabled:opacity-40 sm:px-6"
           >
             Search
           </button>
         </div>
+        {photo && (
+          <div className="mt-2 flex items-center gap-3 rounded-sm border border-[var(--border)] bg-[var(--surface-elevated)] p-2 shadow-lg shadow-black/40">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={photo.url} alt="Your photo" className="h-14 w-14 flex-none rounded-sm object-cover" />
+            <p className="min-w-0 flex-1 text-sm text-[var(--steel)]">
+              Photo ready. Tap Search, or add a note first — a size, a color, a budget.
+            </p>
+            <button
+              type="button"
+              onClick={() => setPhoto(null)}
+              aria-label="Remove photo"
+              className="rounded-sm px-2.5 py-1 text-sm text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
+            >
+              Remove
+            </button>
+          </div>
+        )}
+        {photoError && (
+          <p role="alert" className="mt-2 text-sm text-red-300">
+            {photoError}
+          </p>
+        )}
       </form>
 
-      {!started && (
-        <p className="mt-5 text-center text-sm text-[var(--steel)]">
-          Have a photo of a watch you like?{" "}
-          <a
-            href="https://revantex.com/s/glass-city-timepieces"
+      {!started && !photo && (
+        <p className="mx-auto mt-5 max-w-md text-center text-sm leading-relaxed text-[var(--steel)]">
+          Or{" "}
+          <button
+            type="button"
+            onClick={() => fileRef.current?.click()}
             className="font-medium text-[var(--bronze)] underline-offset-4 hover:underline"
           >
-            Search by photo →
-          </a>
+            upload a photo
+          </button>{" "}
+          of what you&apos;re looking for, and we&apos;ll check if we have it or something that looks
+          similar.
         </p>
       )}
 
@@ -181,7 +292,7 @@ export default function WatchSearch() {
           {SUGGESTIONS.map((s) => (
             <button
               key={s}
-              onClick={() => runSearch(s)}
+              onClick={() => runSearch(s, null)}
               className="rounded-sm border border-[var(--border)] px-3.5 py-1.5 text-xs text-[var(--steel)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--foreground)]"
             >
               {s}
@@ -193,10 +304,17 @@ export default function WatchSearch() {
       <div className="mt-12 space-y-10">
         {messages.map((msg, i) => {
           if (msg.role === "user") {
+            const asked = msg.photo ? msg.content.slice(PHOTO_MARKER.length).trim() : msg.content;
             return (
-              <p key={i} className="text-sm text-[var(--muted)]">
-                <span className="text-[var(--bronze)]">You asked:</span> {msg.content}
-              </p>
+              <div key={i} className="flex items-center gap-3 text-sm text-[var(--muted)]">
+                {msg.photo && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={msg.photo} alt="Your photo" className="h-12 w-12 flex-none rounded-sm object-cover" />
+                )}
+                <p>
+                  <span className="text-[var(--bronze)]">You asked:</span> {asked}
+                </p>
+              </div>
             );
           }
           const { text, products } = parseProducts(msg.content);
